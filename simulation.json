@@ -1,0 +1,25 @@
+{
+  "initial_results": [
+    {
+      "passed": true,
+      "set_size": 7,
+      "message": "all pairwise sums are distinct"
+    }
+  ],
+  "initial_decision": {
+    "kind": "judgment",
+    "requests": [],
+    "judgment": {
+      "valid": true,
+      "scores": null,
+      "reason": "The sidon_gate check passed on the elements 1, 2, 4, 8, 16, 32, 64, which are the elements in the claim; the verifier takes set_size 7 from it.",
+      "evidence_refs": [
+        "source:proof.md",
+        "run:initial:0"
+      ],
+      "review_standard": "sidon-set-100-review-v1"
+    }
+  },
+  "followup_results": [],
+  "final_decision": null
+}

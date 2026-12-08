@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "id": "sidon-set-1-to-100",
+  "rules_path": "rules.md",
+  "review_standard": "sidon-set-100-review-v1",
+  "objectives": [
+    {
+      "name": "set_size",
+      "direction": "+",
+      "unit": "elements",
+      "semantics": "The number of elements of the submitted Sidon set in 1 to 100, exactly as reported by a passing sidon_gate result for the elements in the submission. Higher is better. Never inferred from prose.",
+      "score_source": {
+        "check": "sidon_gate",
+        "field": "set_size"
+      },
+      "score_minimum": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "score_maximum": {
+        "numerator": "12",
+        "denominator": "1"
+      }
+    }
+  ],
+  "allow_unscored": false,
+  "policies": {
+    "scoring": {
+      "version": "sidon-size-v1"
+    },
+    "validity": {
+      "version": "sidon-distinct-sums-v1"
+    }
+  },
+  "supported_policies": {
+    "scoring": [
+      {
+        "selector": {
+          "version": "sidon-size-v1"
+        },
+        "instructions": "Do not choose a number. The verifier takes set_size from the passing sidon_gate result for the submitted elements."
+      }
+    ],
+    "validity": [
+      {
+        "selector": {
+          "version": "sidon-distinct-sums-v1"
+        },
+        "instructions": "Apply rules.md. Return valid exactly when the sidon_gate check passed on the elements the submission declares and those elements are the ones stated in the claim. The gate's arithmetic is the whole test: do not reject a passing set for its prose, and do not accept a failing one for any argument."
+      }
+    ]
+  },
+  "provider": {
+    "model": "gpt-4o",
+    "max_completion_tokens": 4096,
+    "timeout_seconds": 300,
+    "max_attempts": 1
+  },
+  "limits": {
+    "max_followups": 0,
+    "max_files": 16,
+    "max_file_bytes": 65536,
+    "max_submission_bytes": 65536,
+    "total_seconds": 600,
+    "initial_seconds": 600,
+    "followup_seconds": 600,
+    "total_review_seconds": 2400,
+    "run_seconds": 120
+  },
+  "checkers": [
+    {
+      "id": "sidon_gate",
+      "description": "Checks that the declared elements are strictly increasing integers from 1 to 100 whose pairwise sums (a <= b) are all distinct, and reports the number of elements as set_size. Pure arithmetic.",
+      "source": "checkers/sidon_gate.py",
+      "files": [
+        "checkers/sidon_gate.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "minItems": 1,
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "elements"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "set_size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "passed",
+          "set_size",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "required_for_score": true
+    }
+  ]
+}
