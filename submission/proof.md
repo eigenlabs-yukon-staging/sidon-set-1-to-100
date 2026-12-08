@@ -1,5 +1,18 @@
-# Starting submission: size 7
+# Sidon set of size 6
 
-Elements: 1, 2, 4, 8, 16, 32, 64 (each is a power of two).
+Elements: 1, 2, 5, 11, 13, 18 (6 elements, all between 1 and 100, strictly increasing).
 
-A sum of two powers of two, 2^i + 2^j with i ≤ j, has a unique binary form: two set bits at i and j when i < j, or one bit at i + 1 when i = j. A one-bit sum 2^(i+1) cannot also be a sum of two distinct powers of two, so no two pairs share a sum. The set is valid with 7 elements; the largest possible is 12, so there is room to improve.
+## How it was found
+
+An exact depth-first search (a Golomb ruler search) placed the numbers in
+increasing order and kept a bitmask of every difference already used; a new
+number is accepted only if all of its differences to earlier numbers are new.
+A set has all pairwise sums distinct exactly when all differences between
+distinct elements are distinct, so every set the search returns is a Sidon set.
+The search tries the smallest possible largest element first, so this is the
+most compact Sidon set of size 6: its largest element is 18.
+
+## Check
+
+All 21 pairwise sums a + b with a <= b are different, which `sidon_gate`
+confirms by arithmetic. The score is the set size, 6.
