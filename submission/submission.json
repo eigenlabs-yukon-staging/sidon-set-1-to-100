@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "title": "Starting submission: powers of two, size 7",
+  "title": "Sidon set of size 11 in 1 to 100",
   "claims": [
-    "The set {1, 2, 4, 8, 16, 32, 64} is a Sidon set in 1 to 100 with 7 elements."
+    "The set {1, 2, 5, 14, 29, 34, 48, 55, 65, 71, 73} is a Sidon set in 1 to 100 with 11 elements."
   ],
   "experiments": [],
   "checks": [
@@ -12,11 +12,15 @@
         "elements": [
           1,
           2,
-          4,
-          8,
-          16,
-          32,
-          64
+          5,
+          14,
+          29,
+          34,
+          48,
+          55,
+          65,
+          71,
+          73
         ]
       }
     }
