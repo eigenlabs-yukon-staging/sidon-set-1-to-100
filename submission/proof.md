@@ -1,5 +1,49 @@
-# Starting submission: size 7
+# Sidon set of size 12 in 1 to 100
 
-Elements: 1, 2, 4, 8, 16, 32, 64 (each is a power of two).
+Elements (12): `1, 2, 16, 26, 46, 53, 59, 62, 64, 81, 85, 93`.
 
-A sum of two powers of two, 2^i + 2^j with i ≤ j, has a unique binary form: two set bits at i and j when i < j, or one bit at i + 1 when i = j. A one-bit sum 2^(i+1) cannot also be a sum of two distinct powers of two, so no two pairs share a sum. The set is valid with 7 elements; the largest possible is 12, so there is room to improve.
+## Construction
+
+We constructed this set algebraically from a $(133, 12, 1)$ cyclic Singer difference set in $\mathbb{Z}/133\mathbb{Z}$ associated with the finite field $\mathbb{F}_{11}[t]/(t^3 + t^2 + 3)$:
+
+1. Taking powers $t^k$ for $k = 0, 1, \dots, 132$, the 12 exponents whose $t^2$-coefficient is $0$ are:
+   `S = {0, 1, 8, 21, 39, 43, 48, 54, 73, 105, 117, 131}`.
+2. Applying the invertible affine map $k \mapsto (-4k + 85) \bmod 133$ (since $\gcd(4, 133) = 1$) maps $S$ to:
+   `A = {1, 2, 16, 26, 46, 53, 59, 62, 64, 81, 85, 93}`.
+3. Because $A$ is contained in $[1, 93] \subset [1, 100]$ and its 132 ordered nonzero differences $a - b \pmod{133}$ ($a \neq b$) cover every residue $1, 2, \dots, 132$ exactly once, all 66 positive integer differences $a_j - a_i$ ($i < j$) are distinct, and hence all 78 pairwise sums $a_i + a_j$ ($i \le j$) are distinct.
+
+## Direct arithmetic check
+
+Every element is an integer between `1` and `100`, in strictly increasing order (`1 < 2 < 16 < 26 < 46 < 53 < 59 < 62 < 64 < 81 < 85 < 93`).
+
+### All 78 pairwise sums `a + b` (`a <= b`), strictly increasing
+
+- 1+1=2, 1+2=3, 2+2=4, 1+16=17, 2+16=18, 1+26=27
+- 2+26=28, 16+16=32, 16+26=42, 1+46=47, 2+46=48, 26+26=52
+- 1+53=54, 2+53=55, 1+59=60, 2+59=61, 16+46=62, 1+62=63
+- 2+62=64, 1+64=65, 2+64=66, 16+53=69, 26+46=72, 16+59=75
+- 16+62=78, 26+53=79, 16+64=80, 1+81=82, 2+81=83, 26+59=85
+- 1+85=86, 2+85=87, 26+62=88, 26+64=90, 46+46=92, 1+93=94
+- 2+93=95, 16+81=97, 46+53=99, 16+85=101, 46+59=105, 53+53=106
+- 26+81=107, 46+62=108, 16+93=109, 46+64=110, 26+85=111, 53+59=112
+- 53+62=115, 53+64=117, 59+59=118, 26+93=119, 59+62=121, 59+64=123
+- 62+62=124, 62+64=126, 46+81=127, 64+64=128, 46+85=131, 53+81=134
+- 53+85=138, 46+93=139, 59+81=140, 62+81=143, 59+85=144, 64+81=145
+- 53+93=146, 62+85=147, 64+85=149, 59+93=152, 62+93=155, 64+93=157
+- 81+81=162, 81+85=166, 85+85=170, 81+93=174, 85+93=178, 93+93=186
+
+### All 66 positive differences `b - a` (`a < b`), strictly increasing
+
+- 2-1=1, 64-62=2, 62-59=3, 85-81=4, 64-59=5, 59-53=6
+- 53-46=7, 93-85=8, 62-53=9, 26-16=10, 64-53=11, 93-81=12
+- 59-46=13, 16-2=14, 16-1=15, 62-46=16, 81-64=17, 64-46=18
+- 81-62=19, 46-26=20, 85-64=21, 81-59=22, 85-62=23, 26-2=24
+- 26-1=25, 85-59=26, 53-26=27, 81-53=28, 93-64=29, 46-16=30
+- 93-62=31, 85-53=32, 59-26=33, 93-59=34, 81-46=35, 62-26=36
+- 53-16=37, 64-26=38, 85-46=39, 93-53=40, 59-16=43, 46-2=44
+- 46-1=45, 62-16=46, 93-46=47, 64-16=48, 53-2=51, 53-1=52
+- 81-26=55, 59-2=57, 59-1=58, 85-26=59, 62-2=60, 62-1=61
+- 64-2=62, 64-1=63, 81-16=65, 93-26=67, 85-16=69, 93-16=77
+- 81-2=79, 81-1=80, 85-2=83, 85-1=84, 93-2=91, 93-1=92
+
+No sum repeats, so `{1, 2, 16, 26, 46, 53, 59, 62, 64, 81, 85, 93}` is a valid Sidon set in 1 to 100 with 12 elements, confirmed by `sidon_gate`.
