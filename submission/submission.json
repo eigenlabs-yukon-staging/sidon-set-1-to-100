@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "title": "Starting submission: powers of two, size 7",
+  "title": "Minimum-sum Sidon set in 1 to 100, size 12",
   "claims": [
-    "The set {1, 2, 4, 8, 16, 32, 64} is a Sidon set in 1 to 100 with 7 elements."
+    "The set {1, 2, 5, 7, 19, 27, 34, 43, 62, 73, 83, 96} is a Sidon set in 1 to 100 with 12 elements."
   ],
   "experiments": [],
   "checks": [
@@ -12,11 +12,16 @@
         "elements": [
           1,
           2,
-          4,
-          8,
-          16,
-          32,
-          64
+          5,
+          7,
+          19,
+          27,
+          34,
+          43,
+          62,
+          73,
+          83,
+          96
         ]
       }
     }
