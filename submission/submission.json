@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "title": "Starting submission: powers of two, size 7",
+  "title": "Singer PG(2, F_13) Sidon set of size 12 in 1 to 100 (span 91)",
   "claims": [
-    "The set {1, 2, 4, 8, 16, 32, 64} is a Sidon set in 1 to 100 with 7 elements."
+    "The set {1, 4, 8, 19, 21, 40, 52, 62, 78, 86, 87, 92} is a Sidon set in 1 to 100 with 12 elements."
   ],
   "experiments": [],
   "checks": [
@@ -11,12 +11,17 @@
       "inputs": {
         "elements": [
           1,
-          2,
           4,
           8,
-          16,
-          32,
-          64
+          19,
+          21,
+          40,
+          52,
+          62,
+          78,
+          86,
+          87,
+          92
         ]
       }
     }
